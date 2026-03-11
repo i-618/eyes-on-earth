@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eyes on Earth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="map-stage">
+        <div id="world-map" class="map map-world"></div>
+
+        <header class="hud-bar panel">
+          <div class="hud-left">
+            <p class="ops-tag">SURVEILLANCE CONSOLE // GLOBAL MONITORING</p>
+            <h1>Eyes on Earth</h1>
+          </div>
+          <div class="hud-controls">
+            <label for="region-size">Region Size: <span id="region-size-value">2</span> deg</label>
+            <input id="region-size" type="range" min="1" max="8" step="0.5" value="2" />
+            <div class="toggle-row">
+              <button id="toggle-detail" class="resource-tab" type="button" disabled>Region Panel</button>
+              <button id="toggle-data" class="resource-tab" type="button" disabled>Intel Panel</button>
+            </div>
+          </div>
+        </header>
+
+        <aside class="overlay-panel panel hidden" id="detail-panel">
+          <h2>Region Explorer</h2>
+          <p id="region-label">No region selected</p>
+          <div id="detail-map" class="map map-detail"></div>
+          <div class="resource-tabs" id="resource-tabs"></div>
+          <p id="resource-note" class="muted"></p>
+        </aside>
+
+        <aside class="overlay-panel panel hidden" id="data-panel">
+          <h2>Regional Intelligence Snapshot</h2>
+          <div class="intel-controls">
+            <button id="intel-prev" class="resource-tab" type="button" disabled><</button>
+            <button id="intel-toggle" class="resource-tab" type="button" disabled>|</button>
+            <button id="intel-next" class="resource-tab" type="button" disabled>></button>
+            <span id="intel-status" class="muted">Intel deck standby</span>
+          </div>
+          <div class="cards" id="data-cards"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
