@@ -1,4 +1,4 @@
-# Eyes on Earth
+# (Eyes on Earth)[https://i-618.github.io/eyes-on-earth/]
 
 A lightweight world monitoring web app.
 
